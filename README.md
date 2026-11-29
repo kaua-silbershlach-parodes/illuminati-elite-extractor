@@ -143,6 +143,114 @@ First verify page-level counting and bounded parsing using synthetic fixtures, i
 
 **Status:** documentation only. No page parser, notification adapter, automated messaging or external recipient has been implemented or activated by this specification. No message, payment or release is generated.
 
+## Canonical Website Engine ? original userscript integration and client reporting (planned)
+
+The first integration baseline is the original published [Exporter Canonical Elite Website userscript](https://github.com/kaua-silbershlach-parodes/exporter-elite-website/blob/1cd3f6f3ab4fe7c7d6ebd0da028e1fbdf69e7596/exporter-canonical-elite-website.user.js), internally versioned **3.2.0**. Its first published source commit is 1cd3f6f3ab4fe7c7d6ebd0da028e1fbdf69e7596. The existing script runs in Violentmonkey, starts from its menu command and reports progress in the console. It exports the current authorized web page as a static ZIP, not a complete server, database, API or interactive website backup. The proposed future desktop interface will incorporate this baseline as an independently testable browser-context engine; preserve the original source and do not silently substitute a different implementation.
+
+This section defines the primary meaning of page notifications for website export. A web page is one authorized URL capture; the optional document-page parser described separately is a different, unimplemented capability. Do not confuse archive entries, website pages, document pages, resources or processing stages.
+
+### Seven actual export stages
+
+| Stage | Original method | Operation | Equal-weight completed-stage progress |
+|---|---|---|---:|
+| 1 | scanPage | Sweep and stabilize the page | 14.29% |
+| 2 | cloneAndPair | Capture DOM and Shadow DOM | 28.57% |
+| 3 | archiveScripts | Archive scripts as inert text | 42.86% |
+| 4 | buildStyles | Consolidate global and Shadow CSS | 57.14% |
+| 5 | rewriteHTML | Rewrite resource paths locally | 71.43% |
+| 6 | downloadAssets | Download assets | 85.71% |
+| 7 | finish | Generate ZIP and initiate browser download | 100% |
+
+The current source defines STAGES, METHODS, progress(msg), runAll() and a manifest. The existing progress function writes to console.info; the loop reports each stage before awaiting its method. Add structured start, completion and failure events at those boundaries, not a completion inferred from a console start message. In parallel downloads, count resources after their outcomes settle, not from worker start indexes. Report found, saved, failed and unresolved counts separately. Stage percentages reflect completed stage count, not estimated time or bytes. Track actual elapsed time and ZIP bytes independently. A browser download click is not proof that a ZIP was written: report download requested until a trusted local receipt confirms the file, then separately verify integrity and record delivery if confirmed. A checksum alone does not establish content completeness.
+
+The script captures closed shadow roots only where intercepted before creation or serializable. Archived scripts are not executed by the static copy; dynamic interactions, login, APIs and iframes are not reproduced. Resource failures or inaccessible elements must be reported as limitations rather than silently calling the result complete. Use COMPLETED_WITH_WARNINGS when applicable and reserve VERIFIED for checks actually performed.
+
+### Operational event and notification modes
+
+Proposed website-specific events: EXPORT_STARTED, STAGE_STARTED, STAGE_COMPLETED, RESOURCE_PROGRESS, EXPORT_FAILED, DOWNLOAD_REQUESTED, FILE_SAVED, INTEGRITY_VERIFIED, COMPLETED_WITH_WARNINGS, EXPORT_COMPLETED, WEBSITE_PAGE_COMPLETED and WEBSITE_BATCH_COMPLETED. These are proposed adapters, not currently exposed API events.
+
+| Mode | Scope |
+|---|---|
+| Silent | No external messages |
+| Internal | Authorized internal team only |
+| Customer | Authorized customer only |
+| Dual | Separate internal and customer projections |
+| Critical | Critical failures only |
+| Completion | Final outcome only |
+| Live Progress | Selected stages or throttled milestones |
+| Batch | Selected sets of website pages |
+
+Audience and frequency are independently configurable; no sales, pricing, costs, contracts, payments or commercial solicitations. Opt in per project and recipient. Use only authorized individual or group channels where supported by the official business transport; otherwise use individual reporting, approved manual sharing or an optional authenticated company portal projection. Existing GPT Commander CTI single-event native authorization remains in force. No customer destination is inferred from project data.
+
+Internal reporting may include stage timing, resource counts and sanitized technical diagnostics. Customer reporting includes approved project alias, stage progress, completed pages, backup size, relevant limitations and verified integrity status. Never send raw logs, local paths, credentials, tokens, page content, private URLs or another customer's data externally. Use a minimized, structured event journal, audience-aware Intelligent Writing Engine review, preview, consent, quiet hours, rate limits, idempotent outbox and independently reconciled receipts. No automatic retry when delivery is uncertain. Extraction remains independent from notification failures.
+
+### Example internal progress message (synthetic)
+
+```text
+ILLUMINATI ELITE EXTRACTOR | CANONICAL WEBSITE ENGINE
+Project: WEBSITE-001 | Operation: EXP-0001
+Engine baseline: v3.2.0
+Stages completed: 5/7 (71.43%)
+Current stage: 6 - Download resources
+Resources processed: 150/200 (75%)
+Status: PROCESSING
+```
+
+### Example customer progress message (synthetic)
+
+```text
+A ELITE ESTRANGEIRA | WEBSITE ARCHIVING
+Project: WEBSITE-001
+HTML captured; scripts archived; CSS consolidated.
+Download of images and other resources in progress.
+Stages completed: 5/7 (71.43%).
+We will report the final result after file and integrity checks.
+```
+
+### Example verified completion (synthetic, conditional on evidence)
+
+```text
+A ELITE ESTRANGEIRA | WEBSITE EXPORT REPORT
+Project: WEBSITE-001
+Stages completed: 7/7 (100%)
+Resources found: 200 | saved: 198 | failed: 2
+ZIP: 47.8 MB | elapsed: 02m 35s
+File saved: CONFIRMED | integrity: VERIFIED
+Status: COMPLETED_WITH_WARNINGS
+Two resource failures documented in the report.
+Static archive ready for authorized delivery.
+```
+
+If file persistence is not proven, replace the saved and verified claims with DOWNLOAD_REQUESTED and verification pending. If the recipient is a customer, summarize relevant limitations in clear language and show elapsed time only when enabled.
+
+### Multiple website pages and future native interface
+
+The current script exports one active page. A future bounded batch controller may accept an explicit approved URL list, maintain per-page operation IDs and outcomes, and report pages completed versus the known total. It must not autonomously crawl unrelated pages or bypass access controls. For example, three of six authorized page exports completed is 50% page progress; each page separately has seven export stages. Preserve failed/partial results distinctly.
+
+The planned interface contains Archive Extractor, Archive Creator, Canonical Website Engine (original JS baseline), Website Batch Engine, Progress Monitor, WhatsApp Notifications, Operation History, Integrity Verification and Intelligent Writing review. Use an isolated authorized browser context and scoped communication with the native app; never grant arbitrary websites privileged native IPC or expose messaging credentials to injected JS. Preserve the standalone Explorer context menu and archive behavior.
+
+```mermaid
+flowchart TD
+  A[Future Extractor interface] --> B[Existing archive operations]
+  A --> C[Original Canonical JS engine]
+  C --> D[Seven export stages]
+  B --> E[Structured event journal]
+  D --> E
+  E --> F[Progress monitor and local history]
+  E --> G[Writing review and audience policy]
+  G --> H[Authorized GPT Commander adapter]
+  H --> I[Internal WhatsApp]
+  H --> J[Authorized customer WhatsApp]
+  G --> K[Optional authenticated customer portal]
+  F --> L[Optional Evolution Engine evidence adapter]
+```
+
+### Implementation gates
+
+Preserve the original userscript and pin the tested revision. First test structured stage boundaries, resource outcomes, cancellation, partial failures and browser download versus confirmed local file receipt. Then validate the isolated desktop interface, page-batch bounds and manifest/integrity evidence. Test internal/customer separation, redaction, duplicate event prevention, preview, consent, transport failure and unknown receipt using synthetic recipients; live sends and releases require separate approval.
+
+**Status:** planned integration only. The userscript remains a separate existing browser tool. No native interface, automated notification, client routing, page-batch controller, portal integration or new release is implemented by this README section.
+
 ## Releases and updates
 
 Installers are published in this repository's GitHub Releases. The
