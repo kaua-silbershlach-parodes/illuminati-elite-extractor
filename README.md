@@ -2,7 +2,7 @@
 
 Archive extractor from **A Elite Estrangeira**, built to replace
 third-party extractors in daily use. It lives in the Windows Explorer
-context menu only — there is no application window to open.
+context menu only — there is no application window to open. It is an installable module of the **A Elite Estrangeira Institute** platform, replacing standard archive tools with the company format.
 
 ## Supported formats
 
